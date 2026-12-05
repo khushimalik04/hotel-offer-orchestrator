@@ -1,0 +1,30 @@
+services:
+  - type: web
+    name: hotel-offer-orchestrator
+    env: docker
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    plan: free
+    healthCheckPath: /api-docs.json
+    envVars:
+      - key: TEMPORAL_TASK_QUEUE
+        value: hotel-offers
+      - key: CACHE_TTL_SECONDS
+        value: "300"
+      - key: TEMPORAL_ADDRESS
+        sync: false
+      - key: TEMPORAL_NAMESPACE
+        sync: false
+      - key: TEMPORAL_API_KEY
+        sync: false
+      - key: REDIS_URL
+        fromService:
+          type: redis
+          name: hotel-offers-redis
+          property: connectionString
+
+  - type: redis
+    name: hotel-offers-redis
+    plan: free
+    ipAllowList: []
+    maxmemoryPolicy: allkeys-lru
