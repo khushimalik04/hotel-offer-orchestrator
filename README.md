@@ -49,19 +49,6 @@ Copy `.env.example` to `.env` if you need custom environment values.
 
 ---
 
-## Deploy on Render (Blueprint + Temporal Cloud)
-
-This repo includes [render.yaml](render.yaml) to deploy the Docker web service (`hotel-offer-orchestrator`) and a free Render Key Value/Redis instance (`hotel-offers-redis`).
-
-1. Create a free namespace and API key in **Temporal Cloud** (`https://cloud.temporal.io`), and note:
-   - `TEMPORAL_ADDRESS` (e.g. `<region>.aws.api.temporal.io:7233`)
-   - `TEMPORAL_NAMESPACE` (e.g. `<namespace>.<accountId>`)
-   - `TEMPORAL_API_KEY`
-2. In the **Render Dashboard**, click **New -> Blueprint**, connect `https://github.com/khushimalik04/hotel-offer-orchestrator`, and enter those three Temporal Cloud values when prompted.
-3. Once deployed, open `https://<your-render-url>/api-docs` for Swagger UI and `https://<your-render-url>/health` to verify Redis, Temporal, and both suppliers.
-
----
-
 ## API Endpoints
 
 ### 1. Aggregate & Deduplicate Hotels
